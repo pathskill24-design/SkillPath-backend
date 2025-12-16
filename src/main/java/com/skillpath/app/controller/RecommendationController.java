@@ -13,6 +13,9 @@ import org.springframework.http.HttpStatus;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
+import io.swagger.v3.oas.annotations.parameters.RequestBody;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.ExampleObject;
 
 import java.util.List;
 import java.util.Map;
@@ -40,9 +43,9 @@ public class RecommendationController {
      * @return The generated recommendation response.
      */
     @PostMapping("/ai/recommend")
-    @Operation(summary = "Generate Recommendation", description = "Generates a personalized learning path using AI based on the user's goal.", requestBody = @io.swagger.v3.oas.annotations.parameters.RequestBody(content = @io.swagger.v3.oas.annotations.media.Content(mediaType = "application/json", examples = @io.swagger.v3.oas.annotations.media.ExampleObject(value = "{\"goal\": \"Learn Python for Data Science\", \"currentLevel\": \"Beginner\", \"learningGoal\": \"Become a Data Analyst\", \"timeAvailability\": \"10 hours/week\", \"learningStyle\": [\"Visual\", \"Interactive\"], \"budget\": \"Free resources only\", \"aiPersonality\": \"Professional\"}"))))
+    @Operation(summary = "Generate Recommendation", description = "Generates a personalized learning path using AI based on the user's goal.", requestBody = @RequestBody(content = @Content(mediaType = "application/json", examples = @ExampleObject(value = "{\"goal\": \"Learn Python for Data Science\", \"currentLevel\": \"Beginner\", \"learningGoal\": \"Become a Data Analyst\", \"timeAvailability\": \"10 hours/week\", \"learningStyle\": [\"Visual\", \"Interactive\"], \"budget\": \"Free resources only\", \"aiPersonality\": \"Professional\"}"))))
     public RecommendationResponse getRecommendation(
-            @Valid @RequestBody RecommendationRequest request,
+            @Valid @org.springframework.web.bind.annotation.RequestBody RecommendationRequest request,
             Authentication authentication) {
 
         Bucket bucket = rateLimitingService.resolveBucket(authentication.getName());
@@ -80,7 +83,7 @@ public class RecommendationController {
     @SuppressWarnings("unchecked")
     public void updateProgress(
             @PathVariable UUID id,
-            @RequestBody Map<String, Object> payload,
+            @org.springframework.web.bind.annotation.RequestBody Map<String, Object> payload,
             Authentication authentication) {
         Integer progress = (Integer) payload.get("progress");
         List<String> completedStepIds = (List<String>) payload.get("completedStepIds");

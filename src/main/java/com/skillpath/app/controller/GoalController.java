@@ -7,6 +7,9 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
+import io.swagger.v3.oas.annotations.parameters.RequestBody;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.ExampleObject;
 
 import java.util.List;
 import java.util.UUID;
@@ -43,8 +46,8 @@ public class GoalController {
      */
     @PostMapping
     @PreAuthorize("hasRole('ADMIN')")
-    @Operation(summary = "Create Goal", description = "Creates a new learning goal (Admin only).", requestBody = @io.swagger.v3.oas.annotations.parameters.RequestBody(content = @io.swagger.v3.oas.annotations.media.Content(mediaType = "application/json", examples = @io.swagger.v3.oas.annotations.media.ExampleObject(value = "{\"name\": \"Full Stack Web Development\", \"description\": \"Master frontend and backend technologies.\", \"category\": \"General\"}"))))
-    public Goal createGoal(@RequestBody Goal goal) {
+    @Operation(summary = "Create Goal", description = "Creates a new learning goal (Admin only).", requestBody = @RequestBody(content = @Content(mediaType = "application/json", examples = @ExampleObject(value = "{\"name\": \"Full Stack Web Development\", \"description\": \"Master frontend and backend technologies.\", \"category\": \"General\"}"))))
+    public Goal createGoal(@org.springframework.web.bind.annotation.RequestBody Goal goal) {
         return goalService.createGoal(goal);
     }
 
@@ -57,9 +60,9 @@ public class GoalController {
      */
     @PutMapping("/{id}")
     @PreAuthorize("hasRole('ADMIN')")
-    @Operation(summary = "Update Goal", description = "Updates an existing learning goal (Admin only).", requestBody = @io.swagger.v3.oas.annotations.parameters.RequestBody(content = @io.swagger.v3.oas.annotations.media.Content(mediaType = "application/json", examples = @io.swagger.v3.oas.annotations.media.ExampleObject(value = "{\"name\": \"Advanced Data Science\", \"description\": \"Deep dive into machine learning and AI.\", \"category\": \"Riwi\"}"))))
+    @Operation(summary = "Update Goal", description = "Updates an existing learning goal (Admin only).", requestBody = @RequestBody(content = @Content(mediaType = "application/json", examples = @ExampleObject(value = "{\"name\": \"Advanced Data Science\", \"description\": \"Deep dive into machine learning and AI.\", \"category\": \"Riwi\"}"))))
     public Goal updateGoal(@PathVariable UUID id,
-            @RequestBody Goal goal) {
+            @org.springframework.web.bind.annotation.RequestBody Goal goal) {
         return goalService.updateGoal(id, goal);
     }
 
