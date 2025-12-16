@@ -8,7 +8,7 @@ The backend for SkillPath is a robust Spring Boot application designed to power 
 - **Spring Boot 3.2.3**: Application framework.
 - **Spring Security**: JWT-based authentication and OAuth2 support.
 - **PostgreSQL**: Relational database.
-- **OpenAI API**: AI engine (optimized with `gpt-4o-mini`) for generating learning paths.
+- **OpenAI API**: AI engine (optimized with `gpt-5-mini`) for generating learning paths.
 - **Maven**: Build and dependency management.
 - **Lombok**: Boilerplate reduction.
 - **Swagger/OpenAPI**: API documentation.
@@ -99,3 +99,31 @@ src/main/java/com/skillpath/app
 - **Database Connection Refused**: Ensure PostgreSQL is running and the credentials in `.env` are correct. Check that the database `skillpath` exists.
 - **OpenAI Errors**: Verify your API key is valid and has credits.
 - **CORS Issues**: Ensure `FRONTEND_URL` matches the URL where your frontend is running.
+
+## Docker Deployment
+
+The application includes a multi-stage `Dockerfile` for optimized production builds.
+
+1.  **Build the Image**:
+    ```bash
+    docker build -t skillpath-backend .
+    ```
+
+2.  **Run the Container**:
+    ```bash
+    docker run -p 8080:8080 \
+      -e DB_URL=jdbc:postgresql://host.docker.internal:5432/skillpath \
+      -e DB_USERNAME=your_user \
+      -e DB_PASSWORD=your_password \
+      -e OPENAI_API_KEY=your_key \
+      skillpath-backend
+    ```
+
+## Security & Permissions
+
+- **Role-Based Access Control (RBAC)**:
+    - `USER`: Can generate new learning paths (`POST /ai/recommend`) and view their own history.
+    - `ADMIN`: Can view all paths but **cannot** generate new ones via the API.
+- **OAuth2 Redirects**:
+    - The backend is configured to handle Google OAuth2 callbacks at `{baseUrl}/login/oauth2/code/google`.
+    - Ensure your Google Cloud Console "Authorized Redirect URIs" matches this pattern (e.g., `https://your-backend.com/login/oauth2/code/google`).

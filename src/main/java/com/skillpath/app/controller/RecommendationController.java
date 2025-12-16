@@ -34,7 +34,7 @@ public class RecommendationController {
      * @return The generated recommendation response.
      */
     @PostMapping("/ai/recommend")
-    @Operation(summary = "Generate Recommendation", description = "Generates a personalized learning path using AI based on the user's goal.")
+    @Operation(summary = "Generate Recommendation", description = "Generates a personalized learning path using AI based on the user's goal.", requestBody = @io.swagger.v3.oas.annotations.parameters.RequestBody(content = @io.swagger.v3.oas.annotations.media.Content(mediaType = "application/json", examples = @io.swagger.v3.oas.annotations.media.ExampleObject(value = "{\"goal\": \"Learn Python for Data Science\", \"currentLevel\": \"Beginner\", \"learningGoal\": \"Become a Data Analyst\", \"timeAvailability\": \"10 hours/week\", \"learningStyle\": [\"Visual\", \"Interactive\"], \"budget\": \"Free resources only\", \"aiPersonality\": \"Professional\"}"))))
     public RecommendationResponse getRecommendation(
             @jakarta.validation.Valid @RequestBody RecommendationRequest request,
             Authentication authentication) {

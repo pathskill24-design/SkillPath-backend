@@ -44,7 +44,7 @@ public class GoalController {
      */
     @org.springframework.web.bind.annotation.PostMapping
     @org.springframework.security.access.prepost.PreAuthorize("hasRole('ADMIN')")
-    @Operation(summary = "Create Goal", description = "Creates a new learning goal (Admin only).")
+    @Operation(summary = "Create Goal", description = "Creates a new learning goal (Admin only).", requestBody = @io.swagger.v3.oas.annotations.parameters.RequestBody(content = @io.swagger.v3.oas.annotations.media.Content(mediaType = "application/json", examples = @io.swagger.v3.oas.annotations.media.ExampleObject(value = "{\"name\": \"Full Stack Web Development\", \"description\": \"Master frontend and backend technologies.\", \"category\": \"General\"}"))))
     public Goal createGoal(@org.springframework.web.bind.annotation.RequestBody Goal goal) {
         return goalService.createGoal(goal);
     }
@@ -58,7 +58,7 @@ public class GoalController {
      */
     @org.springframework.web.bind.annotation.PutMapping("/{id}")
     @org.springframework.security.access.prepost.PreAuthorize("hasRole('ADMIN')")
-    @Operation(summary = "Update Goal", description = "Updates an existing learning goal (Admin only).")
+    @Operation(summary = "Update Goal", description = "Updates an existing learning goal (Admin only).", requestBody = @io.swagger.v3.oas.annotations.parameters.RequestBody(content = @io.swagger.v3.oas.annotations.media.Content(mediaType = "application/json", examples = @io.swagger.v3.oas.annotations.media.ExampleObject(value = "{\"name\": \"Advanced Data Science\", \"description\": \"Deep dive into machine learning and AI.\", \"category\": \"Riwi\"}"))))
     public Goal updateGoal(@org.springframework.web.bind.annotation.PathVariable java.util.UUID id,
             @org.springframework.web.bind.annotation.RequestBody Goal goal) {
         return goalService.updateGoal(id, goal);
