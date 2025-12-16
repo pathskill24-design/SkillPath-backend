@@ -1,11 +1,14 @@
 package com.skillpath.app.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 @Entity
@@ -41,11 +44,11 @@ public class Recommendation {
     private Integer progress = 0;
 
     @ElementCollection
-    private java.util.List<String> completedStepIds = new java.util.ArrayList<>();
+    private List<String> completedStepIds = new ArrayList<>();
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id")
-    @com.fasterxml.jackson.annotation.JsonIgnore
+    @JsonIgnore
     private User user;
 
     private LocalDateTime createdAt;
