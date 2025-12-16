@@ -9,9 +9,11 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import io.swagger.v3.oas.annotations.parameters.RequestBody;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.ExampleObject;
 
 /**
  * REST Controller for user authentication.
@@ -32,9 +34,9 @@ public class AuthenticationController {
      * @return The authentication response containing the JWT token.
      */
     @PostMapping("/register")
-    @Operation(summary = "Register", description = "Register a new user.", requestBody = @io.swagger.v3.oas.annotations.parameters.RequestBody(content = @io.swagger.v3.oas.annotations.media.Content(mediaType = "application/json", examples = @io.swagger.v3.oas.annotations.media.ExampleObject(value = "{\"email\": \"newuser@example.com\", \"password\": \"securePass123\"}"))))
+    @Operation(summary = "Register", description = "Register a new user.", requestBody = @RequestBody(content = @Content(mediaType = "application/json", examples = @ExampleObject(value = "{\"email\": \"newuser@example.com\", \"password\": \"securePass123\"}"))))
     public ResponseEntity<AuthenticationResponse> register(
-            @RequestBody RegisterRequest request) {
+            @org.springframework.web.bind.annotation.RequestBody RegisterRequest request) {
         return ResponseEntity.ok(service.register(request));
     }
 
@@ -45,9 +47,9 @@ public class AuthenticationController {
      * @return The authentication response containing the JWT token.
      */
     @PostMapping("/login")
-    @Operation(summary = "Login", description = "Authenticate user and return JWT.", requestBody = @io.swagger.v3.oas.annotations.parameters.RequestBody(content = @io.swagger.v3.oas.annotations.media.Content(mediaType = "application/json", examples = @io.swagger.v3.oas.annotations.media.ExampleObject(value = "{\"email\": \"user@example.com\", \"password\": \"password\"}"))))
+    @Operation(summary = "Login", description = "Authenticate user and return JWT.", requestBody = @RequestBody(content = @Content(mediaType = "application/json", examples = @ExampleObject(value = "{\"email\": \"user@example.com\", \"password\": \"password\"}"))))
     public ResponseEntity<AuthenticationResponse> authenticate(
-            @RequestBody AuthenticationRequest request) {
+            @org.springframework.web.bind.annotation.RequestBody AuthenticationRequest request) {
         return ResponseEntity.ok(service.authenticate(request));
     }
 
