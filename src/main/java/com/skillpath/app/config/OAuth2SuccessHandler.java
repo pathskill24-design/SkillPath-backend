@@ -1,5 +1,6 @@
 package com.skillpath.app.config;
 
+import org.springframework.beans.factory.annotation.Value;
 import com.skillpath.app.service.AuthenticationService;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -21,10 +22,13 @@ public class OAuth2SuccessHandler implements AuthenticationSuccessHandler {
         this.authenticationService = authenticationService;
     }
 
+    @Value("${FRONTEND_URL}")
+    private String frontendUrl;
+
     @Override
     public void onAuthenticationSuccess(HttpServletRequest request, HttpServletResponse response, Authentication authentication) throws IOException, ServletException {
         OAuth2AuthenticationToken token = (OAuth2AuthenticationToken) authentication;
         String jwt = authenticationService.authenticateGoogle(token);
-        response.sendRedirect("http://localhost:5173/oauth2/redirect?token=" + jwt);
+        response.sendRedirect(frontendUrl + "/oauth2/redirect?token=" + jwt);
     }
 }
