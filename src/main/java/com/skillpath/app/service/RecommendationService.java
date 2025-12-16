@@ -11,9 +11,12 @@ import com.skillpath.app.entity.User;
 import com.skillpath.app.repository.RecommendationRepository;
 import com.skillpath.app.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
+import java.util.UUID;
 import java.util.stream.Collectors;
 
 /**
@@ -41,8 +44,8 @@ public class RecommendationService {
         JsonNode aiResponse = openAIService.getRecommendation(request);
 
         User user = userRepository.findByEmail(userEmail)
-                .orElseThrow(() -> new org.springframework.web.server.ResponseStatusException(
-                        org.springframework.http.HttpStatus.NOT_FOUND, "User not found"));
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "User not found"));
 
         Recommendation recommendation = new Recommendation();
         recommendation.setGoalName(request.getGoal());
@@ -72,10 +75,10 @@ public class RecommendationService {
      * @param id The ID of the recommendation.
      * @return The Mermaid diagram string.
      */
-    public String generateDiagram(java.util.UUID id) {
+    public String generateDiagram(UUID id) {
         Recommendation recommendation = recommendationRepository.findById(id)
-                .orElseThrow(() -> new org.springframework.web.server.ResponseStatusException(
-                        org.springframework.http.HttpStatus.NOT_FOUND, "Recommendation not found"));
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Recommendation not found"));
 
         try {
             JsonNode roadmapNode = objectMapper.readTree(recommendation.getRoadmap());
@@ -135,10 +138,10 @@ public class RecommendationService {
      * @param completedStepIds The list of completed step IDs.
      * @param userEmail        The email of the user (for authorization).
      */
-    public void updateProgress(java.util.UUID id, Integer progress, List<String> completedStepIds, String userEmail) {
+    public void updateProgress(UUID id, Integer progress, List<String> completedStepIds, String userEmail) {
         Recommendation recommendation = recommendationRepository.findById(id)
-                .orElseThrow(() -> new org.springframework.web.server.ResponseStatusException(
-                        org.springframework.http.HttpStatus.NOT_FOUND, "Recommendation not found"));
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Recommendation not found"));
 
         if (!recommendation.getUser().getEmail().equals(userEmail)) {
             throw new RuntimeException("Unauthorized");
@@ -155,10 +158,10 @@ public class RecommendationService {
      * @param id        The ID of the recommendation.
      * @param userEmail The email of the user (for authorization).
      */
-    public void deleteRecommendation(java.util.UUID id, String userEmail) {
+    public void deleteRecommendation(UUID id, String userEmail) {
         Recommendation recommendation = recommendationRepository.findById(id)
-                .orElseThrow(() -> new org.springframework.web.server.ResponseStatusException(
-                        org.springframework.http.HttpStatus.NOT_FOUND, "Recommendation not found"));
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Recommendation not found"));
 
         if (!recommendation.getUser().getEmail().equals(userEmail)) {
             throw new RuntimeException("Unauthorized");

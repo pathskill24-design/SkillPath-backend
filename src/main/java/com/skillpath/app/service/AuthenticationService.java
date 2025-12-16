@@ -12,7 +12,10 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.oauth2.client.authentication.OAuth2AuthenticationToken;
 import org.springframework.stereotype.Service;
+
+import java.util.Map;
 
 @Service
 @RequiredArgsConstructor
@@ -30,7 +33,7 @@ public class AuthenticationService {
                                 .provider(Provider.LOCAL)
                                 .build();
                 userRepository.save(user);
-                var jwtToken = jwtService.generateToken(java.util.Map.of("role", user.getRole().name()), user);
+                var jwtToken = jwtService.generateToken(Map.of("role", user.getRole().name()), user);
                 return AuthenticationResponse.builder()
                                 .token(jwtToken)
                                 .build();
@@ -43,14 +46,14 @@ public class AuthenticationService {
                                                 request.getPassword()));
                 var user = userRepository.findByEmail(request.getEmail())
                                 .orElseThrow();
-                var jwtToken = jwtService.generateToken(java.util.Map.of("role", user.getRole().name()), user);
+                var jwtToken = jwtService.generateToken(Map.of("role", user.getRole().name()), user);
                 return AuthenticationResponse.builder()
                                 .token(jwtToken)
                                 .build();
         }
 
         public String authenticateGoogle(
-                        org.springframework.security.oauth2.client.authentication.OAuth2AuthenticationToken token) {
+                        OAuth2AuthenticationToken token) {
                 String email = token.getPrincipal().getAttribute("email");
                 if (email == null) {
                         throw new RuntimeException("Email not found from Google provider");
@@ -65,6 +68,6 @@ public class AuthenticationService {
                                         .build());
                 });
 
-                return jwtService.generateToken(java.util.Map.of("role", user.getRole().name()), user);
+                return jwtService.generateToken(Map.of("role", user.getRole().name()), user);
         }
 }
